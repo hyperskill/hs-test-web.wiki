@@ -12,3 +12,6 @@ Make sure to read [guidelines for writing tests](https://github.com/hyperskill/h
 This document is divided into the following sections:
 
 0. **[Home](https://github.com/hyperskill/hs-test-web/wiki)**
+0. **[About](https://github.com/hyperskill/hs-test-web/wiki/About)**
+
+
