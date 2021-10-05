@@ -14,4 +14,4 @@ These classes and interfaces that students should implement prevent them from in
 
 ### About testing
 
-So, lyrics aside, as you may have noticed, all Hyperskill projects are tested using the **black-box** method. Each test interacts with web pages in the chromium browser, and it is verified that everything has gone well. We will discuss the different methods of checking in the following sections.
+So, lyrics aside, as you may have noticed, all Hyperskill projects are tested using the **black-box** method. Each test interacts with web pages in the chromium browser using `puppeteer` module, and it is verified that everything has gone well. We will discuss the different methods of checking in the following sections.
