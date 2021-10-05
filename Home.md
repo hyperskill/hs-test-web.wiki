@@ -1,0 +1,14 @@
+Welcome to the `hs-test-web` documentation/tutorial page!
+
+`hs-test-web` is a framework that simplifies testing educational projects for [Hyperskill](https://hyperskill.org).
+
+It is required to use for Hyperskill projects. The main features are:
+* black box testing
+* multiple types of tests in a simple unified way (pure web, react)
+* generating learner-friendly feedback (filtering stack-traces, hints)
+
+Make sure to read [guidelines for writing tests](https://github.com/hyperskill/hs-test/wiki/Guidelines-for-writing-tests).
+
+This document is divided into the following sections:
+
+0. **[Home](https://github.com/hyperskill/hs-test-web/wiki)**
