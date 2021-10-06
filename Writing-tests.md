@@ -209,3 +209,29 @@ class Test extends StageTest {
     ]
 }
 ```
+
+It is possible that the required data may not exist in the context of the browser. In this case you can return `wrong(message)` and the test in `Node.js` will fail with feedback message:
+
+```javascript
+this.node.execute(async () => {
+
+    await this.page.evaluate(async () => {
+        return wrong('wrong result!') // will fail the test
+    })
+
+    return correct()
+})
+```
+
+Also you can pass the test by returning `correct()` from the browser context:
+
+```javascript
+this.node.execute(async () => {
+
+    await this.page.evaluate(async () => {
+        return correct() // will pass the test
+    })
+
+    return wrong('wrong result!')
+})
+```
