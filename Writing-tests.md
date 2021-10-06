@@ -37,15 +37,19 @@ Example:
 class VirtualPianoTest extends StageTest { }
 ```
 
+🍅 Описать метод `getPage` и поле `tests`
+
 ## ReactTest
 
-This class is used to test React projects. The test class for the React project should import `ReactTest` class. 
+This class is used to test React projects. The test class for the `React` project should extend `ReactTest` class. 
 The features of testing React projects are described in the section React Project
 
 Example:
 ```javascript
 class MineSweeperTest extends ReactTest { }
 ```
+
+🍅 Описать поля с параметрами запуска Рекат приложения
 
 ## CheckResult
 
@@ -103,6 +107,8 @@ throw new TestPassed();
 There are two types of the context where the test cases are executed.
 
 ## Browser context
+
+🍅 Объяснить когда запускается браузер и открываются страницы
 
 The test cases are executed inside of the browser on the chosen page. You can imagine that you are running code in the DevTools console. To run the test case on a page you should call its `execute()` method that accepts the arrow function. Inside the arrow function, you should write a code that will be executed on the page:
 
@@ -235,3 +241,7 @@ this.node.execute(async () => {
     return wrong('wrong result!')
 })
 ```
+
+🍅 Описать методы для нахождения и взаимодействия с элементами в Нод.джээс
+
+🍅 Мультистраничное тестирование.
