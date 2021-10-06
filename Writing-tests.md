@@ -98,4 +98,114 @@ throw new WrongAnswer("Count should be 42, found " + count);
 throw new TestPassed();
 ```
 
+# Testing contexts
 
+There are two types of the context where the test cases are executed.
+
+## Browser context
+
+The test cases are executed inside of the browser on the chosen page. You can imagine that you are running code in the DevTools console. To run the test case on a page you should call its `execute()` method that accepts the arrow function. Inside the arrow function, you should write a code that will be executed on the page:
+
+```javascript
+const {StageTest, correct, wrong} = require('hs-test-web');
+
+class Test extends StageTest {
+
+    mainPage = this.getPage(URL)
+
+    tests = [
+        this.mainPage.execute(() => {
+            // this code will be executed on the 'mainPage' page.
+            const element = document.getElementById('wrapper')
+            return correct()
+        })
+    ]
+}
+```
+
+We recommend using the browser context to check elements for their existence, styles, and attributes. Because when interacting with HTML elements, e.g. when you click on them, the page may reload or redirect to another page. In this case, page context will be destroyed and further code execution will be impossible, which will lead to errors. To avoid such challenges we recommend you to use `Node.js` context (environment) to interact with HTML elements.
+
+## `Node.js` context (environment)
+
+In the `Node.js` context you can interact with a page object itself. You can reload the page, navigate between web pages, and so on. To execute test case in the Node.js environment you should use `execute()` method of the `node` field that comes with `StageTest` class:
+
+```javascript
+class Test extends StageTest {
+
+    tests = [
+        this.node.execute(async () => {
+            // this code will be executed in the Node.js context
+
+            const inputField = await this.page.findById('input-text')
+            await inputField.inputText('test text content!')
+            const updateTextButton = await this.page.findById('update-text')
+
+            await updateTextButton.click()
+
+            const textDiv = await this.page.findById('text-from-input')
+            if (await textDiv.textContent() !== 'test text content!') {
+                return wrong('wrong text content!')
+            }
+
+            return correct()
+        })
+    ]
+}
+```
+
+### Tests executed in the context of the browser and `Node.js` can be combined
+
+```javascript
+class Test extends StageTest {
+
+    page = this.getPage(pagePath)
+
+    tests = [
+        this.node.execute(() => {
+            return correct()
+        }),
+        this.page.execute(() => {
+            return correct()
+        })
+    ]
+}
+```
+
+###  Accessing browser context from the `Node.js`
+
+Sometimes you might need to get some data from the browser context and process it in the `Node.js` using special modules. It can be done by calling `evaluate()` execute method of the needed `Page` object:
+
+```javascript
+class Test extends StageTest {
+
+    page = this.getPage(pagePath)
+
+    tests = [
+        this.page.execute(() => {
+            this.getPixels = () => {
+                const canvas = document.getElementsByTagName("canvas")[0];
+                if (canvas.width !== 30 || canvas.height !== 30) {
+                    return wrong("After uploading an image into canvas it has wrong size!")
+                }
+                const ctx = canvas.getContext("2d");
+                return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            }
+            return correct()
+        }),
+        this.node.execute(() => {
+            let userPixels = await page.evaluate(() => {
+                return this.getPixels()
+            });
+
+            let realPixels = await pixels(brightnessTestImage)
+
+            let compareResult = comparePixels(userPixels, realPixels.data);
+            if (!compareResult) {
+                return wrong("After increasing brightness of the image it has wrong pixel values!")
+            }
+
+            return correct()
+        })
+    ]
+}
+```
