@@ -1,10 +1,6 @@
-### Languages
-
-At the moment, we have a [separate repository hs-test-web](https://github.com/hyperskill/hs-test-web) to test JavaScript web applications. Also, with the additional server located on a [separate repository hs-test-web-server](https://github.com/hyperskill/hs-test-web-server), you can test web applications based on React library. Visit [this page](https://github.com/hyperskill/hs-test/wiki/Testing-Web-React-applications) to learn more about testing React applications.
-
 ### JavaScript
 
-To build a project, we use `node`. Use `node` version 12 and above to be sure you won't run into trouble, though versions 11 and below haven't been tested and may work properly. A typical project with several stages with JavaScript tests looks like this:
+To build a project, we use `node`. Using `node` version 12 and above is required. A typical project with several stages with JavaScript tests looks like this:
 
 ```
 Webstorm_project_folder
@@ -67,87 +63,54 @@ But you **will need to implement** the project stage in this file. Since you wil
 Below is an initial example of the `test.js` file:
 
 ```javascript
-const puppeteer = require('puppeteer');
 const path = require('path');
-// '..' since we're in the test/ subdirectory; learner is supposed to have src/index.html
 const pagePath = 'file://' + path.resolve(__dirname, '../src/index.html');
+const {StageTest, correct, wrong} = require('hs-test-web');
 
-const hs = require('hs-test-web');
+class Test extends StageTest {
 
-const sleep = (ms) => new Promise(res => setTimeout(res, ms));
+    page = this.getPage(pagePath)
 
-async function stageTest() {
-    const browser = await puppeteer.launch({
-        headless: false,
-        defaultViewport: null,
-        args:['--start-maximized', '--disable-infobar'],
-        ignoreDefaultArgs: ['--enable-automation']
-    });
-
-    const page = await browser.newPage();
-    await page.goto(pagePath);
-
-    page.on('console', msg => console.log(msg.text()));
-
-    await sleep(1000);
-
-    let result = await hs.testPage(page,
-        // Test #1
-        () => {
+    tests = [
+        this.page.execute(() => {
             // test #1
-        },
-
-        // Test #2
-        () => {
+        }),
+        this.page.execute(() => {
             // test #2
-        },
-
-        // Test #3
-        () => {
+        }),
+        this.page.execute(() => {
             // test #3
-        },
+        })
+    ]
 
-        // ...
-    );
-
-    await browser.close();
-    return result;
 }
-
 
 jest.setTimeout(30000);
 test("Test stage", async () => {
-        let result = await stageTest();
-        if (result['type'] === 'wrong') {
-            fail(result['message']);
-        }
+        await new Test().runTests()
     }
 );
 
 ```
 
-As you can see, there is a lot of additional code on top of writing tests. This is a subject for simplification in the future. You need to write tests in separate lambdas inside `hs.testPage` method.
-
-The `page.on('console', msg => console.log(msg.text()));` is used to print everything user's application printed into node's stdout, so you can see it. It's useful for debugging.
-
-The test code is executed **inside the browser context**, not in the node context, so you cannot use any node functions here despite the fact that IDE shows that you can. Local variables are not shared between tests, but global variables are shared. Every test should return either `hs.correct()` or `hs.wrong(message)` and `message` will be shown to the user after the end of the test. Here's an example of 3 tests of the first stage in the `Virtual Piano` project. Notice the global variable `this.innerBodyElements` that is visible across all the tests.
+The test code is executed **inside the browser context**, not in the node context, so you cannot use any node functions here despite the fact that IDE shows that you can. Local variables are not shared between tests, but global variables are shared. Every test should return either `correct()` or `wrong(message)` and `message` will be shown to the user after the end of the test. Here's an example of 3 tests of the first stage in the `Virtual Piano` project. Notice the global variable `this.innerBodyElements` that is visible across all the tests.
 
 ``` JavaScript
 // Test #1
-() => {
-    let bodyNodes = Array.from(document.body.childNodes);
-    this.innerBodyElements = bodyNodes.filter(
-        e => e.nodeType === Node.ELEMENT_NODE);
+this.page.execute(() => {
+        let bodyNodes = Array.from(document.body.childNodes);
+        this.innerBodyElements = bodyNodes.filter(
+            e => e.nodeType === Node.ELEMENT_NODE);
 
-    let len = this.innerBodyElements.length;
+        let len = this.innerBodyElements.length;
 
-    return len === 7 ?
-        hs.correct() :
-        hs.wrong(`There should be 7 elements in the body of the HTML document, found: ${len}`)
-},
-
+        return len === 7 ?
+            correct() :
+            wrong(`There should be 7 elements in the body of the HTML document, found: ${len}`)
+    }
+),
 // Test #2
-() => {
+this.page.execute(() => {
     let failNum = 0;
     let failElem = '';
     let i = 0;
@@ -162,12 +125,11 @@ The test code is executed **inside the browser context**, not in the node contex
     }
 
     return failNum === 0 ?
-        hs.correct() :
-        hs.wrong(`Element #${failNum} is not <kbd> element, it's <${failElem}>`);
-},
-
+        correct() :
+        wrong(`Element #${failNum} is not <kbd> element, it's <${failElem}>`);
+}),
 // Test #3
-() => {
+this.page.execute(() => {
     let failNum = 0;
     let textInside = '';
     let i = 0;
@@ -182,17 +144,17 @@ The test code is executed **inside the browser context**, not in the node contex
     }
 
     if (failNum === 0) {
-        return hs.correct();
+        return correct();
     }
 
     if (textInside.length === 0) {
-        return hs.wrong(`Element #${failNum} is empty, ` +
+        return wrong(`Element #${failNum} is empty, ` +
             `but should contain a single letter.`);
     }
 
-    return hs.wrong(`Element #${failNum} contains ${textInside.length} symbols, ` +
+    return wrong(`Element #${failNum} contains ${textInside.length} symbols, ` +
         `but should contain a single letter. The text inside element is:\n"${textInside}"`);
-},
+})
 ```
 
 Below is `package.json` file that you can use that contains minimal dependencies needed for any project.
@@ -200,10 +162,9 @@ Below is `package.json` file that you can use that contains minimal dependencies
 ```
 {
   "devDependencies": {
-    "jest": "^23.6.0",
-    "@types/jest": "^23.3.12",
+    "jest": "^24.9.0",
     "hs-test-web": "https://github.com/hyperskill/hs-test-web/archive/release.tar.gz",
-    "puppeteer": "^2.0.0"
+    "puppeteer": ">=2.0.0"
   },
   "scripts": {
     "test": "jest"
