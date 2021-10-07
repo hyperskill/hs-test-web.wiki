@@ -2,6 +2,19 @@
 
 1. [General testing process](#general-testing-process)
 2. [Essential classes](#essential-classes)
+    1. [StageTest](#StageTest)
+    2. [ReactTest](#reacttest)
+    3. [Page](#page)
+    4. [CheckResult](#checkresult)
+    5. [WrongAnswer, TestPassed](#wronganswer-testpassed)
+3. [Testing contexts](#testing-contexts)
+    1. [Browser context](#browser-context)
+    2. [`Node.js` context (environment)](#nodejs-context-environment)
+        1. [Combining contexts](#tests-executed-in-the-context-of-the-browser-and-nodejs-can-be-combined)
+        2. [Accessing browser context from the `Node.js`](#accessing-browser-context-from-the-nodejs)
+        3. [Interaction with HTML elements](#interaction-with-html-elements)
+        4. [Getting HTML elements properties](#interaction-with-html-elements)
+        5. [Interaction with HTML elements](#interaction-with-html-elements-1)
 
 # General testing process
 
