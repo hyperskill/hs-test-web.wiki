@@ -74,16 +74,15 @@ class Test extends StageTest {
 
 `Page` class instances will be used to run test cases in the browser context or you will need them to interact with HTML elements in `Node.js` context. You will learn more about contexts in the following sections.
 
-The browser tab is openned when one of the following methods is called for the first time:
+The browser tab is opened when one of the following methods is called for the first time:
 
-* `execue(func)` - is used to declare test case in `tests` field
-* `evaluate(func)` - is used to execute `func` function on the page
+* `execute(func)` - is used to declare test case in `tests` field
+* `evaluate(func)` - is used to execute `func` function on the page from the `Node.js` context
 * find methods - are used to find HTML elements from the `Node.js` context. You will learn about these methods in the `Node.js` context section
 
 ## CheckResult
 
 `CheckResult` object represents the result of the test. In case of a failed test, a special message will be shown to the user that should be specified in tests. This message is called `feedback`. It should be understood that the `correct()` method is a short form of `CheckResult.correct()`. The same for `wrong()` method. Both methods can be imported from the `hs-test-web` module `const {correct, wrong} = require("hs-test-web")`
-
 
 If a user's program failed the test feedback should be shown to the user to help to resolve their problem or to find a mistake. Please, do not write feedbacks like `Wrong answer` or `Try again` - such feedbacks are useless for the user. For example, instead of `Your answer is wrong` you can help the user by providing clearer feedback: `Cannot find element with class 'container'`. See the difference: in this case, it becomes obvious for the user that they may be somehow missed class name of an HTML element. Remember that `Hyperskill` is a learning platform and feedbacks of tests **must** help the user to spot the mistake.
 
@@ -136,8 +135,6 @@ throw new TestPassed();
 There are two types of the context where the test cases are executed.
 
 ## Browser context
-
-🍅 Объяснить когда запускается браузер и открываются страницы
 
 The test cases are executed inside of the browser on the chosen page. You can imagine that you are running code in the DevTools console. To run the test case on a page you should call its `execute()` method that accepts the arrow function. Inside the arrow function, you should write a code that will be executed on the page:
 
@@ -271,6 +268,80 @@ this.node.execute(async () => {
 })
 ```
 
-🍅 Описать методы для нахождения и взаимодействия с элементами в Нод.джээс
+### Interaction with HTML elements
+
+#### Finding elements on the page
+
+There are several **asynchronous** functions that will help you to find HTML elements on the page:
+
+* `async findById(id)` - finds element by its `ID`. If such an element doesn't exist then `null` will be returned
+* `async findByClassName(className)` - finds the first element with `className` class. If such an element doesn't exist then `null` will be returned
+* `async findBySelector(selector)` - finds the first element using `selector` selector. If such an element doesn't exist then `null` will be returned
+* `async findAllByClassName(className)` - finds all elements with `className` class. If any element wasn't found then an empty array is returned `[]`
+* `async findAllBySelector(selector)` - finds all elements using `selector` selector. If any element wasn't found then an empty array is returned `[]`
+
+You should **await** executions for every function using `await` keyword.
+
+Each HTML element in the `Node.js` context represents an object of the `Element` class that has all functions described above, so you can HTML elements inside of an HTML element. When you call `find*()` methods from `Page` class object, the search happens inside the `<body>` tag.
+
+```javascript
+class TestFindElements extends StageTest {
+
+    page = this.getPage(pagePath)
+
+    tests = [
+        this.node.execute(async () => {
+            const test1 = await this.page.findAllByClassName('t1')
+            const test2 = await this.page.findAllBySelector('div.t1')
+            const test3 = await this.page.findByClassName('test')
+            const another = await test3.findByClassName('another')
+            const t2s1 = await another.findAllByClassName('t2')
+            if (t2s1.length !== 3) {
+                return wrong("wrong!")
+            }
+            const t2s2 = await another.findAllBySelector('div.t2')
+            if (t2s2.length !== 3) {
+                return wrong("wrong!")
+            }
+            return correct()
+        })
+    ]
+}
+```
+
+#### Getting HTML elements properties
+
+Element class has several methods to get an HTML element attributes:
+
+* `async textContent()` - returns text content of an HTML element
+* `async innerHtml()` - returns inner HTML of an HTML element
+* `async className()` - returns the class attribute of an HTML element
+* `async getProperty(property)` - returns an property of an HTML element by its `property` name
+* `async getStyle()` - returns object with styles that applied to and HTML element
+* `async getComputedStyle()` - returns object of the computed styles of an HTML element
+
+The values of specific styles can be accessed from the object fields:
+
+```javascript
+const containerStyles = await container.getStyles()
+
+if (containerStyles.backgroundColor !== 'red') {
+    return wrong('wrong backgroundColor')
+}
+
+const containerComputedStyles = await container.getComputedStyles()
+
+if (containerComputedStyles.backgroundColor !== 'rgb(255, 0, 0)') {
+    return wrong('wrong backgroundColor')
+}
+```
+
+#### Interaction with HTML elements
+
+The following methods allows you to interact with HTML elements:
+
+* `async click()` - simulateы a mouse click on an element
+* `async type(text)` - focuses on the element and simulates the input of `text` from the keyboard
+
 
 🍅 Мультистраничное тестирование.
