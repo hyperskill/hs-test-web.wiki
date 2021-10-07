@@ -37,7 +37,16 @@ Example:
 class VirtualPianoTest extends StageTest { }
 ```
 
-🍅 Описать метод `getPage` и поле `tests`
+`StageTest` class has tests `fileds` that represent an array of test cases. Each test case is a function that will be executed in the browser or `Node.js` context. You will know more about contexts in the following sections.
+
+```javascript
+class Test extends StageTest {
+
+    tests = [
+        // test cases should be declared here
+    ]
+}
+```
 
 ## ReactTest
 
@@ -49,11 +58,31 @@ Example:
 class MineSweeperTest extends ReactTest { }
 ```
 
-🍅 Описать поля с параметрами запуска Рекат приложения
+## Page
+
+`StageTest` class has method `getPage(url)` that accepts an website `URL` or path to an HTML file and returns an instance of a `Page` class. Each instance of the `Page` class represents the browser tab, where the test cases can be executed.
+
+All the `Page` class instances should be declared as fields of the class that extends `StageTest` class:
+
+```javascript
+class Test extends StageTest {
+    
+    page = this.getPage(url)
+
+}
+```
+
+`Page` class instances will be used to run test cases in the browser context or you will need them to interact with HTML elements in `Node.js` context. You will learn more about contexts in the following sections.
+
+The browser tab is openned when one of the following methods is called for the first time:
+
+* `execue(func)` - is used to declare test case in `tests` field
+* `evaluate(func)` - is used to execute `func` function on the page
+* find methods - are used to find HTML elements from the `Node.js` context. You will learn about these methods in the `Node.js` context section
 
 ## CheckResult
 
-`CheckResult` object represents the result of the test. In case of a failed test, a special message will be shown to the user that should be specified in tests. This message is called `feedback`. It should be understood that the `correct()` method is a short form of `CheckResult.correct()`. The same for `wrong()` method.
+`CheckResult` object represents the result of the test. In case of a failed test, a special message will be shown to the user that should be specified in tests. This message is called `feedback`. It should be understood that the `correct()` method is a short form of `CheckResult.correct()`. The same for `wrong()` method. Both methods can be imported from the `hs-test-web` module `const {correct, wrong} = require("hs-test-web")`
 
 
 If a user's program failed the test feedback should be shown to the user to help to resolve their problem or to find a mistake. Please, do not write feedbacks like `Wrong answer` or `Try again` - such feedbacks are useless for the user. For example, instead of `Your answer is wrong` you can help the user by providing clearer feedback: `Cannot find element with class 'container'`. See the difference: in this case, it becomes obvious for the user that they may be somehow missed class name of an HTML element. Remember that `Hyperskill` is a learning platform and feedbacks of tests **must** help the user to spot the mistake.
