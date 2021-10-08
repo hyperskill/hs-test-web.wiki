@@ -359,7 +359,7 @@ if (containerComputedStyles.backgroundColor !== 'rgb(255, 0, 0)') {
 
 #### Interaction with HTML elements
 
-The following methods allows you to interact with HTML elements:
+The following methods allow you to interact with HTML elements:
 
 * `async click()` - simulates a mouse click on an element
 * `async type(text)` - focuses on the element and simulates the input of `text` from the keyboard
