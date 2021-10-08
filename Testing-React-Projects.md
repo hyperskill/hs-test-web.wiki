@@ -104,3 +104,11 @@ test("Test stage", async () => {
 ```
 
 As React code requires compilation before running in a web browser tests should be slightly adjusted and not use `file://...` syntax to open `html` files as with regular web projects. Instead, use `host` + `port` URL. By default react application is run on the `http://localhost:31328` URL.
+
+To change the default `PORT` you need to pass needed port to the constructor:
+
+```javascript
+test("Test stage", async () => {
+    await new MinesweeperTest(53415).runTests() // will run react app on 53415 port
+});
+```
