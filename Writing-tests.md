@@ -357,4 +357,25 @@ The following methods allows you to interact with HTML elements:
 * `async type(text)` - focuses on the element and simulates the input of `text` from the keyboard
 
 
-🍅 Мультистраничное тестирование.
+## Multipage testing
+
+The test library has the ability to open multiple pages during tests. To do this, create several `Page` objects and call the `execute()` method for each page:
+
+```javascript
+class Test extends StageTest {
+
+    page1 = this.getPage(page1Url)
+    page2 = this.getPage(page2Url)
+
+    tests = [
+        this.page1.execute(() => {
+            return correct()
+        }),
+        this.page2.execute(() => {
+            return correct()
+        })
+    ]
+}
+```
+
+**It's important to understand** that the page opens only when the `execute()` method is invoked on that page for the first time. From the example above, page1 is opened, then the test case is executed in the context of that page, then page2 is opened, then the test case is executed in the context of that page, then all pages are closed and the tests are terminated.
