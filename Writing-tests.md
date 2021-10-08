@@ -361,7 +361,7 @@ if (containerComputedStyles.backgroundColor !== 'rgb(255, 0, 0)') {
 
 The following methods allows you to interact with HTML elements:
 
-* `async click()` - simulateы a mouse click on an element
+* `async click()` - simulates a mouse click on an element
 * `async type(text)` - focuses on the element and simulates the input of `text` from the keyboard
 
 
