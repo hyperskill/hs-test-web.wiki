@@ -108,7 +108,7 @@ As React code requires compilation before running in a web browser tests should 
 To change the default port you need to override the `port` field in the test class:
 
 ```javascript
-class TestCorrect extends ReactTest {
+class MinesweeperTest extends ReactTest {
 
     port = 41567
     
