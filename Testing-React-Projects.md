@@ -75,7 +75,7 @@ All fill it with the following content (don't change it if you are developing co
 
 Testing a React application is not much different from [testing a regular javascript application](https://github.com/hyperskill/hs-test-web/wiki/Writing-tests). But there are a few small differences.
 
-You have to extend ReactTest class that can build and run React application:
+You have to extend `ReactTest` class that can build and run React application:
 
 ```javascript
 const {ReactTest, correct, wrong} = require('hs-test-web');
