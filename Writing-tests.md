@@ -87,11 +87,19 @@ class Test extends StageTest {
 
 `Page` class instances will be used to run test cases in the browser context or you will need them to interact with HTML elements in `Node.js` context. You will learn more about contexts in the following sections.
 
+`Page` clas objects have the following methods to work with browser tabs:
+
+* `async navigate(url)` - navigates to the `url`
+* `async refresh()` - refreshes the page and waits until `domcontentloaded` event
+* `url()` - returns current URL of the page
+
 The browser tab is opened when one of the following methods is called for the first time:
 
 * `execute(func)` - is used to declare test case in `tests` field
 * `evaluate(func)` - is used to execute `func` function on the page from the `Node.js` context
 * find methods - are used to find HTML elements from the `Node.js` context. You will learn about these methods in the `Node.js` context section
+
+
 
 ## CheckResult
 
