@@ -82,7 +82,7 @@ With a bunch of useful information attached to the report.
 This outcome appears when a `React` project can't be builded by webpack because of missing some needed files or syntax errors in the user code:
 
 ```
-Compilation error in test #1
+Compilation error
     
 EntryModuleNotFoundError: Entry module not found: Error: Can't resolve 'C:\Users\...' in 'C:\Users\Admin\Desktop\hs-test-web'
     
