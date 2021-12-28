@@ -338,6 +338,7 @@ Element class has several methods to get an HTML element attributes:
 * `async innerHtml()` - returns inner HTML of an HTML element
 * `async className()` - returns the class attribute of an HTML element
 * `async getProperty(property)` - returns an property of an HTML element by its `property` name
+* `async getAttribute(attribute)` - returns an attribute of an HTML element by its `attribute` name
 * `async getStyle()` - returns object with styles that applied to and HTML element
 * `async getComputedStyle()` - returns object of the computed styles of an HTML element
 
