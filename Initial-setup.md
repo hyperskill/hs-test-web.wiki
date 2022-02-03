@@ -85,11 +85,10 @@ class Test extends StageTest {
 
 }
 
-jest.setTimeout(30000);
-test("Test stage", async () => {
+it("Test stage", async () => {
         await new Test().runTests()
     }
-);
+).timeout(30000);
 
 ```
 
@@ -164,10 +163,10 @@ Below is `package.json` file that you can use that contains minimal dependencies
   "devDependencies": {
     "jest": "^24.9.0",
     "hs-test-web": "https://github.com/hyperskill/hs-test-web/archive/release.tar.gz",
-    "puppeteer": ">=2.0.0"
+    "puppeteer": "^13.1.3"
   },
   "scripts": {
-    "test": "jest"
+    "test": "mocha"
   }
 }
 ```
