@@ -288,6 +288,8 @@ this.node.execute(async () => {
 })
 ```
 
+From the [puppeteer documentation](https://pptr.dev/#?product=Puppeteer&version=v13.1.3&show=api-pageevaluatepagefunction-args) you can learn how to pass arguments to the `evaluate` method.
+
 ### Interaction with HTML elements
 
 #### Finding elements on the page
