@@ -14,7 +14,7 @@
         2. [Accessing browser context from the `Node.js`](#accessing-browser-context-from-the-nodejs)
         3. [Interaction with HTML elements](#interaction-with-html-elements)
         4. [Getting HTML elements properties](#interaction-with-html-elements)
-        5. [Interaction with HTML elements](#interaction-with-html-elements-1)
+        6. [Event handling](#event-handling)
 
 # General testing process
 
@@ -92,14 +92,13 @@ class Test extends StageTest {
 * `async navigate(url)` - navigates to the `url`
 * `async refresh()` - refreshes the page and waits until `domcontentloaded` event
 * `url()` - returns current URL of the page
+* `async waitForEvent(eventName, timeout)` - returns `Promise` that resolves into a boolean value, that describes if the event is emitted on the page or not. Learn more about the method in the [Event handling](#event-handling) section.
 
 The browser tab is opened when one of the following methods is called for the first time:
 
 * `execute(func)` - is used to declare test case in `tests` field
 * `evaluate(func)` - is used to execute `func` function on the page from the `Node.js` context
 * find methods - are used to find HTML elements from the `Node.js` context. You will learn about these methods in the `Node.js` context section
-
-
 
 ## CheckResult
 
@@ -364,7 +363,33 @@ The following methods allow you to interact with HTML elements:
 
 * `async click()` - simulates a mouse click on an element
 * `async type(text)` - focuses on the element and simulates the input of `text` from the keyboard
+* `async waitForEvent(eventName, timeout)` - returns `Promise` that resolves into a boolean value, that describes if the event is emitted on the element or not. Learn more about the method in the [Event handling](#event-handling) section.
 
+### Event handling
+
+To handle JS events you can use `waitForEvent(eventName, timeout)` function, where `eventName` - is the name of the event to wait for, and `timeout` is a timeout of waiting for the event.
+
+The `waitForEvent` function returns a `Promise` that resolves into boolean value: `true` - if the event is emitted within `timeout`ms, otherwise `false`.
+
+Keep in mind that you mustn't `await` for the `waitForEvent` function, otherwise, it will stop executing code and return `false` after `timeout`ms. Instead, save the pending `Promise` into a variable, interact with the elements that are expected to emit events, only then `await` for `Promise` to resolve. According to the `Promise` resolved value make a conclusion if the expected event had been emitted or not. Example:
+
+```javascript
+class Test extends StageTest {
+
+    page = this.getPage(pagePath)
+
+    tests = [
+        this.node.execute(async () => {
+            const button = await this.page.findById("test-button");
+            const isEventHappened = button.waitForEvent("click", 2000);
+            await button.click();
+            return (await isEventHappened === true) ? correct() : wrong("Expected click event on button with 'test-button' id!");
+        })
+    ]
+}
+```
+
+If the `waitForEvent` function is called from the `Element` object then the event is handled for that element. If the function is called from the `Page` object then the event is handled for the `window` object.
 
 ## Multipage testing
 
