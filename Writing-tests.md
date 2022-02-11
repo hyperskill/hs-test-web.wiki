@@ -365,6 +365,8 @@ The following methods allow you to interact with HTML elements:
 
 * `async click()` - simulates a mouse click on an element
 * `async type(text)` - focuses on the element and simulates the input of `text` from the keyboard
+* `async focus()` - focuses on the element
+* `async hover()` - hover the element
 * `async waitForEvent(eventName, timeout)` - returns `Promise` that resolves into a boolean value, that describes if the event is emitted on the element or not. Learn more about the method in the [Event handling](#event-handling) section.
 
 ### Event handling
