@@ -50,7 +50,7 @@ Example:
 class VirtualPianoTest extends StageTest { }
 ```
 
-`StageTest` class has `tests` filed that represent an array of test cases. Each test case is a function that will be executed in the browser or `Node.js` context. You will know more about contexts in the following sections.
+`StageTest` class has `tests` field that represent an array of test cases. Each test case is a function that will be executed in the browser or `Node.js` context. You will know more about contexts in the following sections.
 
 ```javascript
 class Test extends StageTest {
