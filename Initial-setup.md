@@ -63,9 +63,9 @@ But you **will need to implement** the project stage in this file. Since you wil
 Below is an initial example of the `test.js` file:
 
 ```javascript
-import path from 'path';
-const pagePath = path.join(import.meta.url, '../../src/index.html');
-import {StageTest, correct, wrong} from 'hs-test-web';
+const path = require('path');
+const pagePath = path.join(__dirname, '../src/index.html');
+const {StageTest, correct, wrong} = require('hs-test-web');
 
 class Test extends StageTest {
 
@@ -167,8 +167,7 @@ Below is `package.json` file that you can use that contains minimal dependencies
   },
   "scripts": {
     "test": "mocha"
-  },
-  "type":"module"
+  }
 }
 ```
 
