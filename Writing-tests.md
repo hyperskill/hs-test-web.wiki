@@ -88,11 +88,16 @@ class Test extends StageTest {
 
 `Page` class instances will be used to run test cases in the browser context or you will need them to interact with HTML elements in `Node.js` context. You will learn more about contexts in the following sections.
 
+`Page` clas objects have the following fields:
+
+* `tests` - array of test cases.
+* `requests` - array of catched request from the page. Each element of array is [puppeteer.HTTPRequest](https://pptr.dev/api/puppeteer.httprequest/) object.
+
 `Page` clas objects have the following methods to work with browser tabs:
 
-* `async navigate(url)` - navigates to the `url`
-* `async refresh()` - refreshes the page and waits until `domcontentloaded` event
-* `url()` - returns current URL of the page
+* `async navigate(url)` - navigates to the `url`.
+* `async refresh()` - refreshes the page and waits until `domcontentloaded` event.
+* `url()` - returns current URL of the page.
 * `async waitForEvent(eventName, timeout)` - returns `Promise` that resolves into a boolean value, that describes if the event is emitted on the page or not. Learn more about the method in the [Event handling](#event-handling) section.
 
 The browser tab is opened when one of the following methods is called for the first time:
@@ -100,6 +105,8 @@ The browser tab is opened when one of the following methods is called for the fi
 * `execute(func)` - is used to declare test case in `tests` field
 * `evaluate(func)` - is used to execute `func` function on the page from the `Node.js` context
 * find methods - are used to find HTML elements from the `Node.js` context. You will learn about these methods in the `Node.js` context section
+
+
 
 ## CheckResult
 
