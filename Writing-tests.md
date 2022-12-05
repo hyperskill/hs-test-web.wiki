@@ -396,7 +396,7 @@ class Test extends StageTest {
 
 If the `waitForEvent` function is called from the `Element` object then the event is handled for that element. If the function is called from the `Page` object then the event is handled for the `window` object.
 
-## Multipage testing
+### Multipage testing
 
 The test library has the ability to open multiple pages during tests. To do this, create several `Page` objects and call the `execute()` method for each page:
 
