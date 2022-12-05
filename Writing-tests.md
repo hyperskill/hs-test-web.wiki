@@ -88,7 +88,7 @@ class Test extends StageTest {
 
 `Page` class instances will be used to run test cases in the browser context or you will need them to interact with HTML elements in `Node.js` context. You will learn more about contexts in the following sections.
 
-`Page` clas objects have the following fields:
+`Page` class objects have the following fields:
 
 * `tests` - array of test cases.
 * `requests` - array of catched request from the page. Each element of array is [puppeteer.HTTPRequest](https://pptr.dev/api/puppeteer.httprequest/) object.
