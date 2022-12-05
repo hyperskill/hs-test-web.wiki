@@ -15,6 +15,7 @@
         3. [Interaction with HTML elements](#interaction-with-html-elements)
         4. [Getting HTML elements properties](#interaction-with-html-elements)
         6. [Event handling](#event-handling)
+        7. [Multipage testing](#multipage-testing)
 
 # General testing process
 
