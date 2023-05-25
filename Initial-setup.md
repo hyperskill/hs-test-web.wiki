@@ -171,11 +171,11 @@ Below is `package.json` file that you can use that contains minimal dependencies
 }
 ```
 
-### Creating project in EduTools
+### Creating project in JetBrains Academy
 
-You are not limited to using the EduTools plugin when creating tests for a project (you can just create a regular Web Storm project), but with the EduTools plugin, it may be more convenient.
+You are not limited to using the JetBrains Academy plugin when creating tests for a project (you can just create a regular Web Storm project), but with the JetBrains Academy plugin, it may be more convenient.
 
-To create a project with the EduTools plugin, you need to download install it from the market. Open `Settings -> Plugins -> Marketplace -> EduTools` and install the plugin.
+To create a project with the JetBrains Academy plugin, you need to download install it from the market. Open `Settings -> Plugins -> Marketplace -> JetBrains Academy` and install the plugin.
 
 <img src="https://sun2-3.userapi.com/wKz1JWkxJnsXzYswBYSZUTffbqYnxHvYlyTVpQ/15ARzz8NGH0.jpg" width="700">
 
@@ -187,7 +187,7 @@ Set the title and click `Create`.
 
 <img src="https://sun2-4.userapi.com/b8SFgbLROZsyjxZQ3-nBb1B72Y4UA9KoQWVNVA/c0XJPAPi69U.jpg" width="700">
 
-This is how your project should look like for now. Please, don't touch `.yaml` files - they are internal for the EduTools plugin.
+This is how your project should look like for now. Please, don't touch `.yaml` files - they are internal for the JetBrains Academy plugin.
 
 <img src="https://sun2-4.userapi.com/XKrID3eTvzdlMM077T2C8SnT1uwWwtIMoYT6ug/fgPf2ZizwbY.jpg" width="700">
 
@@ -215,6 +215,6 @@ To create tests for the second stage, click on `Framework Lesson` named `Tic-Tac
 
 You created an initial setup and ready to write tests!
 
-After you finished creating your project, you need to upload it to Stepik. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Stepik`.
+After you finished creating your project, you need to upload it to Cogniterra. To do this, please click on a project name (the one with 4 squares, not to the one with a book), and click `Course Creator` -> `Upload Hyperskill Lesson to Cogniterra`.
 
 <img src="https://sun9-55.userapi.com/impg/URK_yAGuZJmbCjLPZqgwwuxG40RHd9IDxFrg-w/NnhCQ1eXUCo.jpg?size=2228x973&quality=96&sign=edc7506ce4310b9b1762a2f4d91d0dd7&type=album" width="700">
