@@ -161,13 +161,14 @@ Below is `package.json` file that you can use that contains minimal dependencies
 ```
 {
   "devDependencies": {
-    "mocha": "^9.2.0",
+    "mocha": "^10.2.0",
     "hs-test-web": "https://github.com/hyperskill/hs-test-web/archive/release.tar.gz",
-    "puppeteer": "^13.1.3"
+    "puppeteer": "^21.0.0"
   },
   "scripts": {
     "test": "mocha"
-  }
+  },
+  "type":"module"
 }
 ```
 
